@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +22,75 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.input {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  background: #fbfcf8;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #58745b;
+  box-shadow: 0 0 0 3px rgb(88 116 91 / 0.16);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 650;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-primary {
+  min-height: 2.5rem;
+  background: #151713;
+  color: white;
+  padding: 0.65rem 1rem;
+}
+
+.btn-primary:hover {
+  background: #2f362c;
+}
+
+.btn-secondary {
+  min-height: 2.5rem;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  background: #fbfcf8;
+  color: #151713;
+  padding: 0.65rem 1rem;
+}
+
+.btn-secondary:hover,
+.btn-compact:hover {
+  background: #edf2e6;
+}
+
+.btn-compact {
+  min-height: 2rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  background: white;
+  color: #151713;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
 }
